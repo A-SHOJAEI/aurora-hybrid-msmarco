@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.DS_Store
+
+# Generated outputs
+artifacts/results.json
+artifacts/report.md
+artifacts/checkpoints/
+artifacts/training_summary.json
+
+# Data (downloaded at runtime)
+data/raw/
+data/processed/
+data/hf_cache/
+
+# Automation artifacts
+_autopilot/
+run_summary.json
+scaffold_last_message.txt
+readme_last_message.txt
+project_plan.json
+run.log

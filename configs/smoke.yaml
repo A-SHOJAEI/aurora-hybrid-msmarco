@@ -1,0 +1,39 @@
+project:
+  name: aurora-hybrid-msmarco
+  title: "AURORA: Query-Adaptive Sparse-Dense Hybrid Retrieval (MS MARCO)"
+
+reproducibility:
+  seed: 1337
+  deterministic: false
+  cudnn_benchmark: false
+
+paths:
+  data_dir: data
+  artifacts_dir: artifacts
+
+data:
+  cache_dir: data/hf_cache
+  max_passages: 5000
+  max_eval_queries: 200
+  max_train_triples: 500
+  mine_hard_negatives_topk: 30
+  hard_negatives_per_query: 3
+  bm25:
+    k1: 1.2
+    b: 0.75
+
+training:
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+
+fusion:
+  hidden_dim: 32
+  epochs: 60
+  learning_rate: 0.002
+  alpha_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+evaluation:
+  bm25_topk: 1000
+  rerank_topk: 100
+  final_topk: 1000
+  bootstrap_samples: 400
+  bootstrap_seed: 2026

@@ -1,0 +1,9 @@
+numpy>=1.26
+PyYAML>=6.0
+requests>=2.31
+torch>=2.2
+tqdm>=4.66
+transformers>=4.38
+datasets>=2.18
+sentence-transformers>=2.5
+rank_bm25>=0.2.2
